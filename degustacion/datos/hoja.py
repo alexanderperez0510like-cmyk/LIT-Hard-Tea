@@ -1,7 +1,9 @@
-# Hoja "Data LIT 2026", pestaña Data_FB_LANZ_Ads, bloque unificado LIT_TRF_RMKT (tráfico + remarketing) — corte 2026-11-27.
+# Hoja "Data LIT 2026", pestaña Data_FB_LANZ_Ads, bloque unificado LIT_TRF_RMKT (tráfico + remarketing) — corte 2026-11-29.
 # Diario (suma de las dos campañas por día): fecha alcance impresiones interacciones cpm clics visitas costo_por_visita costo
-TRF = """2026-11-27 1266 1310 3 0.21 3 1 0.27 0.27
-2026-11-26 92706 123445 1484 0.3 1377 772 0.05 37.26
+TRF = """2026-11-29 1586 1592 0 0.23 0 0 0 0.36
+2026-11-28 38194 40557 19 0.23 13 1 9.43 9.43
+2026-11-27 35356 36883 18 0.22 16 4 2.04 8.14
+2026-11-26 93008 123882 1494 0.3 1385 772 0.05 37.39
 2026-11-25 80877 100922 1498 0.28 1362 714 0.04 27.97
 2026-11-24 47990 65755 999 0.24 902 490 0.03 16.03
 2026-11-23 0 0 0 0 0 3 0.0 0.0
@@ -12,9 +14,11 @@ TRF = """2026-11-27 1266 1310 3 0.21 3 1 0.27 0.27
 2026-11-18 265021 548374 19366 0.48 18288 6745 0.04 260.63
 2026-11-17 151633 295537 9065 0.61 8136 4782 0.04 181.06
 2026-11-16 136257 178358 3878 0.54 3529 1455 0.07 96.99"""
-TRF_ACUM = (921690, 3.81, 0.48)
-TRF_CRE = """27|MP_DEGUSTACION_REFUERZO 1260 1306 3
-26|MP_DEGUSTACIÓN 16916 26158 321;PPL_DEGUSTACION 39256 54960 1145;MP_DEGUSTACION_REFUERZO 41231 42326 18
+TRF_ACUM = (949276, 3.77, 0.48)
+TRF_CRE = """29|MP_DEGUSTACION_REFUERZO 1586 1592 0
+28|MP_DEGUSTACION_REFUERZO 38194 40557 19
+27|MP_DEGUSTACION_REFUERZO 35356 36883 18
+26|MP_DEGUSTACIÓN 17011 26194 322;PPL_DEGUSTACION 39463 55264 1154;MP_DEGUSTACION_REFUERZO 41301 42424 18
 25|MP_DEGUSTACIÓN 15293 20610 364;PPL_DEGUSTACION 35716 46033 1122;MP_DEGUSTACION_REFUERZO 32619 34279 12
 24|MP_DEGUSTACIÓN 16485 19283 201;PPL_DEGUSTACION 34698 46472 798
 22|MP_DEGUSTACIÓN 23684 39850 439;PPL_DEGUSTACION 36861 72535 1362;MP_DEGUSTACION_REFUERZO 97154 103196 50
@@ -25,6 +29,6 @@ TRF_CRE = """27|MP_DEGUSTACION_REFUERZO 1260 1306 3
 17|MP_DEGUSTACIÓN 26163 29350 709;MP_DEGUSTACIÓN 24147 26725 793;PPL_DEGUSTACION 141406 239462 7563
 16|MP_DEGUSTACIÓN 58299 67742 609;MP_DEGUSTACIÓN 31329 34682 943;PPL_DEGUSTACION 57203 75934 2326"""
 # Audiencia: segmento alcance clics visitas
-TRF_GEN = [('female', 509781, 49077, 17816), ('male', 457051, 39807, 16052), ('unknown', 4598, 439, 186)]
-TRF_EDAD = [('25-34', 329339, 31639, 12209), ('18-24', 200827, 13452, 5126), ('35-44', 194000, 20239, 7894), ('45-54', 120111, 11104, 4028), ('55-64', 72215, 6931, 2393), ('65+', 52517, 5956, 2404)]
-TRF_REG = [('Managua Department', 392926, 38422), ('Masaya Department', 79258, 8348), ('León Department', 67171, 6082), ('Chinandega Department', 58899, 4938), ('Matagalpa Department', 56417, 4445), ('Estelí Department', 40865, 3165), ('Rivas Department', 37601, 3181), ('Granada Department', 37297, 3562), ('Carazo Department', 33035, 2763), ('Región Autónoma del Atlántico Sur', 30453, 2321), ('Chontales Department', 30282, 2061), ('Nueva Segovia Department', 28433, 2165), ('Región Autónoma del Atlántico Norte', 27668, 2771), ('Jinotega Department', 26550, 2043), ('Boaco Department', 18605, 1395), ('Madriz Department', 11998, 831), ('Río San Juan Department', 10226, 810), ('Unknown', 218, 20)]
+TRF_GEN = [('female', 523204, 49091, 17818), ('male', 470273, 39827, 16054), ('unknown', 4713, 439, 186)]
+TRF_EDAD = [('25-34', 339733, 31655, 12211), ('18-24', 207173, 13458, 5126), ('35-44', 200081, 20249, 7895), ('45-54', 123494, 11105, 4028), ('55-64', 72431, 6931, 2393), ('65+', 52517, 5957, 2405)]
+TRF_REG = [('Managua Department', 403947, 38441), ('Masaya Department', 81342, 8352), ('León Department', 68961, 6083), ('Chinandega Department', 60584, 4939), ('Matagalpa Department', 58089, 4446), ('Estelí Department', 42318, 3165), ('Rivas Department', 38349, 3183), ('Granada Department', 38200, 3563), ('Carazo Department', 33831, 2765), ('Región Autónoma del Atlántico Sur', 31062, 2322), ('Chontales Department', 30933, 2062), ('Nueva Segovia Department', 29194, 2165), ('Región Autónoma del Atlántico Norte', 28443, 2771), ('Jinotega Department', 27409, 2043), ('Boaco Department', 19090, 1395), ('Madriz Department', 12350, 832), ('Río San Juan Department', 10475, 810), ('Unknown', 226, 20)]
