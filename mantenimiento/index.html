@@ -132,7 +132,9 @@ h1, h2, h3, h4, p { margin: 0; }
 /* Validación de entrega */
 .vchart { overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; }
 .card .grow { position: relative; }
-.ptw { display: flex; justify-content: center; gap: 12px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 4px 2px 8px; }
+.ptw > .pt:first-child { margin-left: auto; } .ptw > .pt:last-child { margin-right: auto; }
+.ptw::-webkit-scrollbar { height: 8px; } .ptw::-webkit-scrollbar-track { background: rgba(255,255,255,.08); border-radius: 8px; } .ptw::-webkit-scrollbar-thumb { background: rgba(255,255,255,.35); border-radius: 8px; }
+.ptw { scrollbar-color: rgba(255,255,255,.35) rgba(255,255,255,.08); display: flex; justify-content: flex-start; gap: 12px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 4px 2px 8px; }
 .pt { flex: 1 0 210px; max-width: 280px; scroll-snap-align: start; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; transition: transform .25s, background .25s; }
 .pt:hover { transform: translateY(-4px); background: rgba(255,255,255,.1); }
 .pt.cur { border-color: var(--orange); }
