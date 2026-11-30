@@ -173,7 +173,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .kpis.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
 .kgw + .kgw { margin-top: 26px; }
 .kpis.g2 .kc-r { flex-direction: row; flex-wrap: wrap; align-items: center; }
-.kpis.g2 .kc-r .ring { flex: 1 1 0; min-width: 165px; }
+.kpis.g2 .kc-r { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kpis.g2 .kc-r:not(.one) .ring { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 6px; }
+.kpis.g2 .kc-r.one { grid-template-columns: 1fr; }
+.kpis.g2 .kc-r .ring { min-width: 0; }
 .kpis.g2 .kc-f.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .kpis.g2 .kc-f.n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kc-h .lg { width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; box-shadow: 0 3px 10px rgba(7,26,87,.25); }
