@@ -149,6 +149,8 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
 .lz-heat td.h { text-align: center; font-weight: 600; border-radius: 4px; border-bottom: 2px solid var(--color-panel); }
 .lz-list { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 10px; line-height: 1.5; }
 .lz-list li::marker { color: var(--color-fg-muted); }
+#hallazgos-clave .lz-list li, #hallazgos-clave .lz-list li small { text-align: justify; text-justify: inter-word; hyphens: manual; }
+#hallazgos-clave > p { text-align: justify; }
 .lz-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-right: 4px; color: var(--c, var(--color-fg-muted)); }
 .lz-vids { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--cds-gap-sm); }
 @container (max-width: 900px) { .lz-vids { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
