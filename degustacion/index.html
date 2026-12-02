@@ -305,7 +305,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
     <div class="dg-hero-txt">
       <div class="dg-badges"><span class="dg-badge or"><i></i>Objetivo: tráfico</span><span class="dg-badge">Meta · Facebook e Instagram</span><span class="dg-badge">Nicaragua · Nov 2026</span></div>
       <h1 class="dg-h1">Campaña de degustación <span>LIT Hard Tea</span></h1>
-      <p class="dg-take">Con datos hasta el <b data-draw="num" data-source="totales" data-field="ultima_fecha" data-row="0" data-fmt="fecha">—</b>, la campaña llevó <b data-draw="num" data-source="totales" data-field="clics" data-row="0" data-fmt="int">—</b> clics al sitio del tasting y <b data-draw="num" data-source="totales" data-field="visitas" data-row="0" data-fmt="int">—</b> personas llegaron a la página (<b data-draw="num" data-source="totales" data-field="tasa_llegada" data-row="0" data-fmt="pct1">—</b> de los clics), a <b data-draw="num" data-source="totales" data-field="cpv" data-row="0" data-fmt="usd2">—</b> por visita.</p>
+      <p class="dg-take">Con datos hasta el <b data-draw="num" data-source="totales" data-field="ultima_fecha" data-row="0" data-fmt="fecha">—</b>, la campaña llevó <b data-draw="num" data-source="totales" data-field="clics" data-row="0" data-fmt="int">—</b> clics al sitio del tasting y <b data-draw="num" data-source="totales" data-field="visitas" data-row="0" data-fmt="int">—</b> usuarios llegaron a la página (<b data-draw="num" data-source="totales" data-field="tasa_llegada" data-row="0" data-fmt="pct1">—</b> de los clics), a <b data-draw="num" data-source="totales" data-field="cpv" data-row="0" data-fmt="usd2">—</b> por visita.</p>
       <div class="dg-goals-box"><div class="dg-goals-h"><span>KPIs de la campaña</span><small>Avance contra la meta del plan</small></div>
       <div class="dg-goals" id="metas" data-draw="metas" data-source="metas"></div></div>
     </div>
@@ -321,7 +321,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
     <div class="dg-kpi k-amb"><span class="dg-kpi-l">Frecuencia</span><span class="dg-kpi-v" data-draw="num" data-source="totales" data-field="frecuencia" data-row="0" data-fmt="dec2">—</span><span class="dg-kpi-s"><b data-draw="num" data-source="totales" data-field="interacciones" data-row="0" data-fmt="int">—</b> interacciones</span></div>
   </div>
 
-  <div class="dg-sec" id="embudo"><span class="dg-sec-n">1</span><h2>Del anuncio a la degustación</h2><p>Cuántas personas avanzan en cada paso</p></div>
+  <div class="dg-sec" id="embudo"><span class="dg-sec-n">1</span><h2>Del anuncio a la degustación</h2><p>Cuántos usuarios avanzan en cada paso</p></div>
   <div class="dg-grid">
     <section class="dg-card g8" id="card-embudo">
       <h3>Embudo de tráfico</h3>
@@ -584,7 +584,7 @@ dash.calc('embudo', {
   description: 'Alcance único, impresiones, clics en el enlace y visitas a la página; tasa = paso ÷ paso anterior.',
   fn: (totales) => {
     const t = totales[0]; if (!t) return [];
-    const pasos = [['Alcance', 'personas únicas', t.alcance], ['Impresiones', 'veces que se mostró', t.impresiones], ['Clics', 'en el enlace', t.clics], ['Visitas', 'llegaron a la página', t.visitas]];
+    const pasos = [['Alcance', 'usuarios únicos', t.alcance], ['Impresiones', 'veces que se mostró', t.impresiones], ['Clics', 'en el enlace', t.clics], ['Visitas', 'llegaron a la página', t.visitas]];
     return pasos.map(([paso, nota, valor], i) => ({ paso, nota, valor, tasa: i ? valor / pasos[i - 1][2] : null }));
   }
 });
@@ -621,7 +621,7 @@ dash.calc('anuncios', {
 dash.calc('conjuntos', {
   inputs: ['aud'],
   title: 'Conjuntos de anuncios por edad',
-  description: 'Jóvenes (conjunto 20-25) = rango 18-24 de Meta; jóvenes adultos (conjunto 26-55) = rangos de 25 en adelante. Suma de clics y visitas (el alcance no se suma); llegada = visitas ÷ clics; CTR más bajo y más alto entre sus rangos de edad con al menos 1,000 personas.',
+  description: 'Jóvenes (conjunto 20-25) = rango 18-24 de Meta; jóvenes adultos (conjunto 26-55) = rangos de 25 en adelante. Suma de clics y visitas (el alcance no se suma); llegada = visitas ÷ clics; CTR más bajo y más alto entre sus rangos de edad con al menos 1,000 usuarios.',
   fn: (aud) => {
     const e = aud.filter((r) => r.dimension === 'Edad' && r.segmento !== 'Desconocido');
     const g = (conjunto, nombre, rows) => { const c = d3.sum(rows, (r) => r.clics), v = d3.sum(rows, (r) => r.visitas), k = rows.filter((r) => r.alcance >= 1000); return { conjunto, nombre, clics: c, visitas: v, llegada: c ? v / c : 0, ctr_min: d3.min(k, (r) => r.ctr), ctr_max: d3.max(k, (r) => r.ctr) }; };
@@ -633,7 +633,7 @@ dash.calc('conjuntos', {
 dash.calc('hallazgos', {
   inputs: ['aud', 'totales', 'por_dia', 'conjuntos'],
   title: 'Hallazgos clave',
-  description: 'Clics de jóvenes adultos ÷ clics de jóvenes; edad con más clics y con mejor CTR sobre alcance (sin desconocidos ni segmentos de menos de 1,000 personas), peso de Managua en clics y alcance, y clics que faltan para la meta con los días que tomaría al ritmo del último día completo (el día en curso no cuenta porque aún está sumando).',
+  description: 'Clics de jóvenes adultos ÷ clics de jóvenes; edad con más clics y con mejor CTR sobre alcance (sin desconocidos ni segmentos de menos de 1,000 usuarios), peso de Managua en clics y alcance, y clics que faltan para la meta con los días que tomaría al ritmo del último día completo (el día en curso no cuenta porque aún está sumando).',
   fn: (aud, totales, por_dia, conjuntos) => {
     const t = totales[0]; if (!t || !aud.length) return [];
     const edades = aud.filter((r) => r.dimension === 'Edad' && r.segmento !== 'Desconocido');
@@ -802,7 +802,7 @@ dash.draw('mejor', (el) => {
   const p = document.createElement('div');
   const b1 = document.createElement('b'); b1.textContent = r.segmento;
   const b2 = document.createElement('b'); b2.textContent = dg.fmt.pct2(r.ctr); b2.dataset.source = 'aud'; b2.dataset.field = 'ctr'; b2.dataset.where = 'clave=' + encodeURIComponent(r.clave);
-  p.append(b1, document.createTextNode(': ' + dg.fmt.int(r.clics) + ' clics de ' + dg.fmt.int(r.alcance) + ' personas alcanzadas, un CTR de '), b2, document.createTextNode('.'));
+  p.append(b1, document.createTextNode(': ' + dg.fmt.int(r.clics) + ' clics de ' + dg.fmt.int(r.alcance) + ' usuarios alcanzados, un CTR de '), b2, document.createTextNode('.'));
   box.append(p); el.replaceChildren(box);
 });
 
