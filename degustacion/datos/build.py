@@ -13,7 +13,7 @@ cre = []
 for line in H.TRF_CRE.strip().split("\n"):
     d, rest = line.split("|")
     for it in rest.split(";"):
-        n, a, i, e = it.split(); cre.append(("2026-11-" + d, n, a, i, e))
+        n, a, i, e = it.split(); cre.append(("2026-12-" + d.zfill(2) if int(d) < 16 else "2026-11-" + d, n, a, i, e))  # inició el 16 nov: días 1-15 son de diciembre
 cre.sort(key=lambda r: r[0])
 aud = [("Género", G[k], a, c, v) for k, a, c, v in H.TRF_GEN] + [("Edad", k, a, c, v) for k, a, c, v in H.TRF_EDAD] + [("Región", reg(k), a, c, 0) for k, a, c in H.TRF_REG]
 RAW = {"diario": diario, "acumulado": csv("alcance_unico,frecuencia,cpm", [H.TRF_ACUM]),
