@@ -225,7 +225,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
 .rm-wide-b { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 @container (max-width: 760px) { .rm-wide { grid-template-columns: 1fr; } }
 .rm-wide.noimg { grid-template-columns: 1fr; }
-.rm-img { display: block; width: 100%; max-width: 420px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; margin: 0 auto; box-shadow: 0 8px 20px rgba(3, 18, 52, .25); }
+.rm-img { display: block; width: 100%; max-width: 420px; height: auto; max-height: 420px; object-fit: contain; border-radius: 12px; margin: 0 auto; box-shadow: 0 8px 20px rgba(3, 18, 52, .25); }  /* sin recorte: el creativo se ve completo */
 .rm-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .rm-tile { background: var(--dg-track); border-radius: 12px; padding: 10px 12px; border-left: 4px solid var(--c, var(--dg-or)); }
 .rm-tile small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); }
