@@ -754,12 +754,17 @@ dash.draw('tendencia', (el) => {
   } else {
     svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.fecha)).attr('width', x.bandwidth()).attr('y', (r) => y(r.v)).attr('height', (r) => Math.max(0, y(0) - y(r.v))).attr('rx', 6).style('fill', dg.COLOR[met]);
   }
-  svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'v halo').attr('x', (r) => x(r.fecha) + x.bandwidth() / 2).attr('y', (r) => y(r.v) - 9).attr('text-anchor', 'middle').text((r) => met === 'inversion' ? dg.fmt.usd2(r.v) : dg.fmt.compact(r.v));
+  // Etiquetas sin encimarse: siempre el máximo y el último día; el resto, solo si hay espacio
+  const pick = (minW) => { const k = Math.max(1, Math.ceil(minW / x.step())), n = rows.length, imax = rows.reduce((b, r, i) => r.v > rows[b].v ? i : b, 0), sel = [n - 1, imax];
+    for (let i = 0; i < n; i++) if (sel.every((j) => Math.abs(j - i) >= k)) sel.push(i);
+    return new Set(sel); };
+  const showV = pick(met === 'inversion' ? 62 : 54), showF = pick(46);
+  svg.append('g').selectAll('text').data(rows.filter((r, i) => showV.has(i))).join('text').attr('class', 'v halo').attr('x', (r) => x(r.fecha) + x.bandwidth() / 2).attr('y', (r) => y(r.v) - 9).attr('text-anchor', 'middle').text((r) => met === 'inversion' ? dg.fmt.usd2(r.v) : dg.fmt.compact(r.v));
   if (meta && y(meta) >= m.t) {
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(meta)).attr('y2', y(meta)).style('stroke', 'var(--dg-or2)').style('stroke-width', 2).style('stroke-dasharray', '6 4');
-    svg.append('text').attr('class', 'v halo').attr('x', W - m.r).attr('y', y(meta) - 6).attr('text-anchor', 'end').text('Meta ' + dg.fmt.int(meta));
+    svg.append('text').attr('class', 'v halo').attr('x', m.l + 6).attr('y', y(meta) - 6).attr('text-anchor', 'start').text('Meta ' + dg.fmt.int(meta));
   }
-  svg.append('g').selectAll('text').data(rows).join('text').attr('x', (r) => x(r.fecha) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text((r) => dg.fecha(r.fecha));
+  svg.append('g').selectAll('text').data(rows.filter((r, i) => showF.has(i))).join('text').attr('x', (r) => x(r.fecha) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text((r) => dg.fecha(r.fecha));
   const t = dg.tip(el);
   svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.fecha) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
     .on('pointermove pointerdown', (ev, r) => t.show(ev, [dg.fecha(r.fecha), dg.NOMBRE[met] + (acum ? ' acumulados: ' : ': ') + vf(r.v), ...(meta ? [dg.fmt.pct1(r.v / meta) + ' de la meta'] : [])]))
